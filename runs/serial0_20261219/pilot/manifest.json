@@ -1,0 +1,120 @@
+[
+  {
+    "group": "ood60",
+    "id": "Q31PX7",
+    "sequence": "MRIDELVPADPRAVSLYTPYYSQANRRRYLPYALSLYQGSSIEGSRAVEGGAPISFVATWTVTPLPADMTRCHLQFNNDAELTYEILLPNHEFLEYLIDMLMGYQRMQKTDFPGAFYRRLLGYDS",
+    "references": [
+      "6UF2_A.pdb",
+      "7N82_A.pdb"
+    ],
+    "ranges": [],
+    "example": "tests/test_data/samples_example/multiconf_ood60/Q31PX7_ac9ad255_seed0.xtc",
+    "frames": 5
+  },
+  {
+    "group": "ood60",
+    "id": "P67701",
+    "sequence": "MIAIADILQAGEKLTAVAPFLAGIQNEEQYTQALELVDHLLLNDPENPLLDLVCAKITAWEESAPEFAEFNAMAQAMPGGIAVIRTLMDQYGLTLSDLPEIGSKSMVSRVLSGKRKLTLEHAKKLATRFGISPALFID",
+    "references": [
+      "6JQ4_A.pdb",
+      "6KML_B.pdb"
+    ],
+    "ranges": [],
+    "example": "tests/test_data/samples_example/multiconf_ood60/P67701_b81f3de9_seed0.xtc",
+    "frames": 5
+  },
+  {
+    "group": "domainmotion",
+    "id": "P69441",
+    "sequence": "MRIILLGAPGAGKGTQAQFIMEKYGIPQISTGDMLRAAVKSGSELGKQAKDIMDAGKLVTDELVIALVKERIAQEDCRNGFLLDGFPRTIPQADAMKEAGINVDYVLEFDVPDELIVDRIVGRRVHAPSGRVYHVKFNPPKVEGKDDVTGEELTTRKDDQEETVRKRLVEYHQMTAPLIGYYSKEAEAGNTKYAKVDGTKPVAEVRADLEKILG",
+    "references": [
+      "1AKE_A.pdb",
+      "4AKE_A.pdb"
+    ],
+    "ranges": [],
+    "example": "tests/test_data/samples_example/multiconf_domainmotion/P69441_c7fb9fc9.xtc",
+    "frames": 5
+  },
+  {
+    "group": "domainmotion",
+    "id": "P0205",
+    "sequence": "KDTIALVVSTLNNPFFVSLKDGAQKEADKLGYNLVVLDSQNNPAKELANVQDLTVRGTKILLINPTDSDAVGNAVKMANQANIPVITLDRQATKGEVVSHIASDNVLGGKIAGDYIAKKAGEGAKVIELQGIAGTSAARERGEGFQQAVAAHKFNVLASQPADFDRIKGLNVMQNLLTAHPDVQAVFAQNDEMALGALRALQTAGKSDVMVVGFDGTPDGEKAVNDGKLAATIAQLPDQIGAKGVETADKVLKGEKVQAKYPVDLKLVVKQ",
+    "references": [
+      "1URP_A.pdb",
+      "2DRI_A.pdb"
+    ],
+    "ranges": [],
+    "example": "tests/test_data/samples_example/multiconf_domainmotion/P0205_31f2858f.xtc",
+    "frames": 5
+  },
+  {
+    "group": "crypticpocket",
+    "id": "P79345",
+    "sequence": "EPVKFKDCGSWVGVIKEVNVSPCPTQPCKLHRGQSYSVNVTFTSNTQSQSSKAVVHGIVMGIPVPFPIPESDGCKSGIRCPIEKDKTYNYVNKLPVKNEYPSIKVVVEWELTDDKNQRFFCWQIPIEVEA",
+    "references": [
+      "1NEP_A.pdb",
+      "2HKA_C.pdb"
+    ],
+    "ranges": [
+      [
+        91,
+        105
+      ]
+    ],
+    "example": "tests/test_data/samples_example/multiconf_crypticpocket/P79345_1a30b417.xtc",
+    "frames": 5
+  },
+  {
+    "group": "crypticpocket",
+    "id": "P26281",
+    "sequence": "TVAYIAIGSNLASPLEQVNAALKALGDIPESHILTVSSFYRTPPLGPQDQPDYLNAAVALETSLAPEELLNHTQRIELQQGRVRKAERWGPRTLDLDIMLFGNEVINTERLTVPHYDMKNRGFMLWPLFEIAPELVFPDGEMLRQILHTRAFDKLNKW",
+    "references": [
+      "1HKA_A.pdb",
+      "3IP0_A.pdb"
+    ],
+    "ranges": [
+      [
+        44,
+        52
+      ],
+      [
+        84,
+        92
+      ]
+    ],
+    "example": "tests/test_data/samples_example/multiconf_crypticpocket/P26281_41d32cbe.xtc",
+    "frames": 5
+  },
+  {
+    "group": "localunfolding",
+    "id": "trp-cage-cage",
+    "sequence": "DAYAQWLKDGGPSSGRPPPS",
+    "references": [
+      "2JOF_A.pdb"
+    ],
+    "ranges": [
+      [
+        12,
+        19
+      ]
+    ],
+    "example": "tests/test_data/samples_example/singleconf_localunfolding/trp-cage-cage_e6e3a051_seed0.xtc",
+    "frames": 5
+  },
+  {
+    "group": "localunfolding",
+    "id": "P01112",
+    "sequence": "MTEYKLVVVGAGGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETCLLDILDTAGQEEYSAMRDQYMRTGEGFLCVFAINNTKSFEDIHQYREQIKRVKDSDDVPMVLVGNKCDLAARTVESRQAQDLARSYGIPYIETSAKTRQGVEDAFYTLVREIRQH",
+    "references": [
+      "5P21_A.pdb"
+    ],
+    "ranges": [
+      [
+        58,
+        67
+      ]
+    ],
+    "example": "tests/test_data/samples_example/singleconf_localunfolding/P01112_87ad23f1_seed0.xtc",
+    "frames": 5
+  }
+]

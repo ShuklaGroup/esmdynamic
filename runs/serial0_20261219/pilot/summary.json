@@ -1,0 +1,184 @@
+{
+  "gpu": {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 5090",
+    "memory_total_mib": 32607,
+    "memory_used_mib": 0,
+    "memory_free_mib": 32120,
+    "utilization_percent": 0
+  },
+  "weights": "/bigdat2/user/sunxc/ESMDynamic/esmdynamic_model_weights_V2.pt",
+  "chunk": 128,
+  "recycles": 3,
+  "temperature": 320,
+  "load_seconds": 35.06547000701539,
+  "wall_seconds": 45.57528424204793,
+  "groups": {
+    "crypticpocket/all/ESMDynamic_V2": {
+      "n": 2,
+      "balanced_accuracy": {
+        "mean": 0.9465185922239078,
+        "sd": 0.01101407972937138
+      },
+      "precision": {
+        "mean": 0.013597895297588236,
+        "sd": 0.013743563401089402
+      },
+      "recall": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "f1": {
+        "mean": 0.026649544426099184,
+        "sd": 0.026757027835763194
+      }
+    },
+    "crypticpocket/all/example_5_frames": {
+      "n": 2,
+      "balanced_accuracy": {
+        "mean": 0.7351492837040504,
+        "sd": 0.1586431982475627
+      },
+      "precision": {
+        "mean": 0.08680479825517994,
+        "sd": 0.08235442118944741
+      },
+      "recall": {
+        "mean": 0.47685185185185186,
+        "sd": 0.320816965538341
+      },
+      "f1": {
+        "mean": 0.14589419019798766,
+        "sd": 0.13380177002004454
+      }
+    },
+    "crypticpocket/pocket/ESMDynamic_V2": {
+      "n": 2,
+      "balanced_accuracy": {
+        "mean": 0.9451850953696387,
+        "sd": 0.01425674744455193
+      },
+      "precision": {
+        "mean": 0.05427576668097486,
+        "sd": 0.05328510107667979
+      },
+      "recall": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "f1": {
+        "mean": 0.10053705692803439,
+        "sd": 0.09600246739202967
+      }
+    },
+    "crypticpocket/pocket/example_5_frames": {
+      "n": 2,
+      "balanced_accuracy": {
+        "mean": 0.7240225444142472,
+        "sd": 0.14391146111380973
+      },
+      "precision": {
+        "mean": 0.18831168831168832,
+        "sd": 0.13774807425711963
+      },
+      "recall": {
+        "mean": 0.4583333333333333,
+        "sd": 0.29462782549439476
+      },
+      "f1": {
+        "mean": 0.26666666666666666,
+        "sd": 0.1885618083164127
+      }
+    },
+    "domainmotion/all/ESMDynamic_V2": {
+      "n": 2,
+      "balanced_accuracy": {
+        "mean": 0.9676260372353773,
+        "sd": 0.005099146027679065
+      },
+      "precision": {
+        "mean": 0.016514988519187153,
+        "sd": 0.012020675691889186
+      },
+      "recall": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "f1": {
+        "mean": 0.03235577244504549,
+        "sd": 0.02326814007033155
+      }
+    },
+    "domainmotion/all/example_5_frames": {
+      "n": 2,
+      "balanced_accuracy": {
+        "mean": 0.6503363726342039,
+        "sd": 0.17132260877879626
+      },
+      "precision": {
+        "mean": 0.11855905152758778,
+        "sd": 0.08447878553163496
+      },
+      "recall": {
+        "mean": 0.3032212885154062,
+        "sd": 0.3456306255379623
+      },
+      "f1": {
+        "mean": 0.16391468868249057,
+        "sd": 0.14862134272617153
+      }
+    },
+    "localunfolding/unfolding_native/ESMDynamic_V2": {
+      "n": 2,
+      "recall": {
+        "mean": 0.5181818181818182,
+        "sd": 0.08999540851465149
+      }
+    },
+    "localunfolding/unfolding_native/example_5_frames": {
+      "n": 2,
+      "recall": {
+        "mean": 0.15454545454545454,
+        "sd": 0.16713433009863848
+      }
+    },
+    "ood60/all/ESMDynamic_V2": {
+      "n": 2,
+      "balanced_accuracy": {
+        "mean": 0.8062110715774695,
+        "sd": 0.1312551120750347
+      },
+      "precision": {
+        "mean": 0.021392682482806607,
+        "sd": 0.02500766646339858
+      },
+      "recall": {
+        "mean": 0.8993055555555556,
+        "sd": 0.14240344898895746
+      },
+      "f1": {
+        "mean": 0.04094887816845449,
+        "sd": 0.047456926729758445
+      }
+    },
+    "ood60/all/example_5_frames": {
+      "n": 2,
+      "balanced_accuracy": {
+        "mean": 0.5026509085762936,
+        "sd": 0.004584505119778033
+      },
+      "precision": {
+        "mean": 0.05555555555555555,
+        "sd": 0.07856742013183861
+      },
+      "recall": {
+        "mean": 0.006944444444444444,
+        "sd": 0.009820927516479826
+      },
+      "f1": {
+        "mean": 0.012345679012345678,
+        "sd": 0.017459426695964134
+      }
+    }
+  }
+}

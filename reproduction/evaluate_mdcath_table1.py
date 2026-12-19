@@ -36,12 +36,14 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--data-dir", type=Path, required=True)
     p.add_argument("--test-csv", type=Path, required=True)
+    p.add_argument("--subset-csv", type=Path)
     p.add_argument("--weights", type=Path, required=True)
     p.add_argument("--output-dir", type=Path, required=True)
     p.add_argument("--physical-gpu", type=int, required=True)
     p.add_argument("--chunk-size", type=int, default=128)
     p.add_argument("--num-recycles", type=int, default=3)
     p.add_argument("--max-initial-gpu-used-mib", type=int, default=512)
+    p.add_argument("--min-initial-gpu-free-mib", type=int, default=0)
     p.add_argument("--allow-busy-gpu", action="store_true")
     p.add_argument("--resume", action="store_true")
     return p.parse_args()
@@ -103,8 +105,15 @@ def metrics(y_true: np.ndarray, probability: np.ndarray, occupancy_true: np.ndar
         freq_true = occupancy_true.reshape(-1)
         freq_pred = occupancy_pred.reshape(-1)
 
-    pred = prob > 0.5
     truth = y > 0.5
+    return {
+        **classification_metrics(truth, prob > 0.5),
+        "auroc": auroc_binary(truth, prob),
+        "rmse": float(np.sqrt(np.mean(np.square(freq_pred - freq_true)))),
+    }
+
+
+def classification_metrics(truth: np.ndarray, pred: np.ndarray) -> dict[str, float]:
     tp = int(np.count_nonzero(pred & truth))
     tn = int(np.count_nonzero(~pred & ~truth))
     fp = int(np.count_nonzero(pred & ~truth))
@@ -118,8 +127,6 @@ def metrics(y_true: np.ndarray, probability: np.ndarray, occupancy_true: np.ndar
         "precision": precision,
         "recall": recall,
         "f1": f1,
-        "auroc": auroc_binary(truth, prob),
-        "rmse": float(np.sqrt(np.mean(np.square(freq_pred - freq_true)))),
     }
 
 
@@ -168,6 +175,11 @@ def main() -> None:
         )
 
     initial_gpu = gpu_snapshot(args.physical_gpu)
+    if initial_gpu["memory_free_mib"] < args.min_initial_gpu_free_mib:
+        raise SystemExit(
+            f"GPU {args.physical_gpu} has {initial_gpu['memory_free_mib']} MiB free "
+            f"(requires {args.min_initial_gpu_free_mib} MiB)."
+        )
     if not args.allow_busy_gpu and initial_gpu["memory_used_mib"] > args.max_initial_gpu_used_mib:
         raise SystemExit(
             f"GPU {args.physical_gpu} is not exclusive: {initial_gpu['memory_used_mib']} MiB already used "
@@ -181,6 +193,12 @@ def main() -> None:
     ids = read_ids(args.test_csv)
     if len(ids) != 270 or len(set(ids)) != 270:
         raise ValueError(f"Expected 270 unique test IDs, found {len(ids)} rows and {len(set(ids))} unique IDs")
+    if args.subset_csv is not None:
+        subset_ids = read_ids(args.subset_csv)
+        subset = set(subset_ids)
+        if not subset or len(subset) != len(subset_ids) or not subset.issubset(ids):
+            raise ValueError("Subset CSV must contain unique IDs from the test split")
+        ids = [protein_id for protein_id in ids if protein_id in subset]
     missing = [protein_id for protein_id in ids if not (args.data_dir / protein_id).is_dir()]
     if missing:
         raise FileNotFoundError(f"Missing {len(missing)} test samples: {missing[:10]}")
@@ -294,6 +312,7 @@ def main() -> None:
         "weights_size_bytes": args.weights.stat().st_size,
         "data_dir": str(args.data_dir.resolve()),
         "test_csv": str(args.test_csv.resolve()),
+        "subset_csv": str(args.subset_csv.resolve()) if args.subset_csv else None,
         "n_test_proteins": len(ids),
         "temperature_kelvin": 320,
         "temperature_index": 0,

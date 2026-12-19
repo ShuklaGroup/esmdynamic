@@ -1,0 +1,22 @@
+{
+  "initial": {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 5090",
+    "memory_total_mib": 32607,
+    "memory_used_mib": 0,
+    "memory_free_mib": 32120,
+    "utilization_percent": 0
+  },
+  "uuid": "GPU-efbf433b-b5a4-c171-b07f-a599dadf6869",
+  "chunk": 128,
+  "mode": "v2",
+  "torch": "2.8.0+cu129",
+  "weights": "/bigdat2/user/sunxc/ESMDynamic/esmdynamic_model_weights_V2.pt",
+  "recycles": 3,
+  "batch": 1,
+  "start": 1797686259.9341667,
+  "load_s": 41.405139207839966,
+  "warmup_s": 1.4446683120331727,
+  "loop_s": 388.6122401470202,
+  "end": 1797686691.563918
+}

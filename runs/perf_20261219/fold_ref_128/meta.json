@@ -1,0 +1,22 @@
+{
+  "initial": {
+    "index": 1,
+    "name": "NVIDIA GeForce RTX 5090",
+    "memory_total_mib": 32607,
+    "memory_used_mib": 0,
+    "memory_free_mib": 32120,
+    "utilization_percent": 0
+  },
+  "uuid": "GPU-efbf433b-b5a4-c171-b07f-a599dadf6869",
+  "chunk": 128,
+  "mode": "fold",
+  "torch": "2.8.0+cu129",
+  "weights": null,
+  "recycles": 3,
+  "batch": 1,
+  "start": 1797688860.7436883,
+  "load_s": 36.186657428741455,
+  "warmup_s": 1.5067152110277675,
+  "loop_s": 315.3591842930182,
+  "end": 1797689213.8774347
+}
